@@ -1,0 +1,8 @@
+api_version: 1.0
+root_link: base_link
+cspace: [shoulder_pan, shoulder_lift, elbow_flex, wrist_flex, wrist_roll]
+default_q: [0.0, 0.0, 0.0, 0.0, 0.0]
+acceleration_limits: [2.0, 2.0, 2.0, 2.0, 2.0]
+jerk_limits: [20.0, 20.0, 20.0, 20.0, 20.0]
+cspace_to_urdf_rules:
+  - {name: gripper, rule: fixed, value: 0.0}
