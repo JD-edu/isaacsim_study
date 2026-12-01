@@ -47,6 +47,11 @@ class TCPKinematics:
 
     def position(self, joint_angles):
         """Return TCP XYZ in meters in base_assembly, using radians in joint_names order."""
+        position, _ = self.pose(joint_angles)
+        return position
+
+    def pose(self, joint_angles):
+        """Return TCP position and rotation relative to base_assembly."""
         if len(joint_angles) != len(self.joint_names):
             raise ValueError(f"Expected {len(self.joint_names)} joint angles.")
         angles = iter(joint_angles)
@@ -57,4 +62,4 @@ class TCPKinematics:
             rotation = rotation @ origin_rotation
             if axis is not None:
                 rotation = rotation @ axis_rotation(axis, next(angles))
-        return position
+        return position, rotation
